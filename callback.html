@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TownLore — Auth</title>
+  <style>
+    body { font-family: monospace; padding: 2rem; background: #111; color: #eee; }
+    .code { background: #222; padding: 1rem; border-radius: 8px; word-break: break-all; font-size: 1.1rem; color: #4fc; }
+    button { margin-top: 1rem; padding: .5rem 1rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>✅ TikTok connecté !</h2>
+  <p>Copie ce code et colle-le dans le terminal :</p>
+  <div class="code" id="code"></div>
+  <button onclick="navigator.clipboard.writeText(document.getElementById('code').textContent)">📋 Copier</button>
+  <script>
+    const p = new URLSearchParams(window.location.search);
+    document.getElementById('code').textContent = p.get('code') || 'Aucun code trouvé';
+  </script>
+</body>
+</html>
